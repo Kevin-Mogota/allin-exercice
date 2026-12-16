@@ -1,0 +1,6 @@
+{
+  "name": "incident-release-review",
+  "type": "module",
+  "private": true,
+  "scripts": {"test": "node --test", "review": "node cli.mjs"}
+}

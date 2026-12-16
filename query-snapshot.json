@@ -1,0 +1,96 @@
+{
+  "now": 5,
+  "through": 7,
+  "capacity": {
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "accounts": [
+    {
+      "id": "west",
+      "ttl": 6,
+      "lag": 0,
+      "perTick": 1
+    }
+  ],
+  "work": [
+    {
+      "id": "one",
+      "active": true,
+      "ready": 5,
+      "deadline": 7,
+      "priority": 5,
+      "routes": [
+        {
+          "id": "one-route",
+          "account": "west",
+          "key": "one",
+          "from": 6,
+          "through": 7
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "active": true,
+      "ready": 5,
+      "deadline": 7,
+      "priority": 6,
+      "routes": [
+        {
+          "id": "two-route",
+          "account": "west",
+          "key": "two",
+          "from": 6,
+          "through": 7
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "previous",
+      "work": "one",
+      "otherWork": [
+        "two"
+      ],
+      "account": "west",
+      "key": "legacy",
+      "start": 4,
+      "end": 4,
+      "result": "timeout"
+    }
+  ],
+  "receipts": [
+    {
+      "account": "west",
+      "request": "previous",
+      "minute": 4,
+      "status": "accepted"
+    }
+  ],
+  "coverage": [],
+  "owners": [],
+  "stops": [],
+  "queries": [
+    {
+      "id": "request-trace",
+      "from": 5,
+      "through": 5,
+      "delay": 1,
+      "account": "west",
+      "request": "previous",
+      "outcomes": [
+        {
+          "id": "trace-one",
+          "work": "one"
+        },
+        {
+          "id": "trace-two",
+          "work": "two"
+        }
+      ]
+    }
+  ]
+}

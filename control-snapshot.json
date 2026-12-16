@@ -1,0 +1,61 @@
+{
+  "now": 5,
+  "through": 7,
+  "capacity": {
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "accounts": [
+    {
+      "id": "west",
+      "ttl": 6,
+      "lag": 0,
+      "perTick": 1
+    }
+  ],
+  "work": [
+    {
+      "id": "x",
+      "active": true,
+      "ready": 5,
+      "deadline": 7,
+      "priority": 10,
+      "routes": [
+        {
+          "id": "x-route",
+          "account": "west",
+          "key": "x",
+          "from": 5,
+          "through": 7
+        }
+      ]
+    }
+  ],
+  "attempts": [],
+  "receipts": [],
+  "coverage": [],
+  "intake": [{"id":"west-gateway","accounts":["west"],"from":6,"through":7,"limit":2,"reserved":1}],
+  "owners": [
+    {
+      "name": "outbox",
+      "generation": 5,
+      "work": null,
+      "from": 5,
+      "through": 7
+    }
+  ],
+  "stops": [],
+  "controls": [
+    {
+      "id": "stop-outbox",
+      "name": "outbox",
+      "generation": 5,
+      "work": null,
+      "from": 5,
+      "through": 6,
+      "delay": 1,
+      "duration": 1
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "now": 4,
+  "through": 8,
+  "capacity": {
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1
+  },
+  "accounts": [
+    {
+      "id": "east",
+      "ttl": 4,
+      "lag": 1,
+      "perTick": 1
+    },
+    {
+      "id": "west",
+      "ttl": 6,
+      "lag": 0,
+      "perTick": 1
+    }
+  ],
+  "work": [
+    {
+      "id": "restore",
+      "active": true,
+      "ready": 4,
+      "deadline": 6,
+      "priority": 7,
+      "routes": [
+        {
+          "id": "restore-east",
+          "account": "east",
+          "key": "k1",
+          "from": 4,
+          "through": 8
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "active": true,
+      "ready": 4,
+      "deadline": 5,
+      "priority": 8,
+      "routes": [
+        {
+          "id": "replace-west",
+          "account": "west",
+          "key": "k2",
+          "from": 4,
+          "through": 5
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "active": true,
+      "ready": 4,
+      "deadline": 8,
+      "priority": 4,
+      "requires": [
+        "restore"
+      ],
+      "routes": [
+        {
+          "id": "follow-west",
+          "account": "west",
+          "key": "k3",
+          "from": 4,
+          "through": 8
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "active": false,
+      "ready": 0,
+      "deadline": 7,
+      "priority": 9,
+      "routes": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": "a1",
+      "work": "restore",
+      "account": "east",
+      "key": "k1",
+      "start": 2,
+      "end": 3,
+      "result": "timeout"
+    },
+    {
+      "id": "a2",
+      "work": "replace",
+      "account": "west",
+      "key": "legacy",
+      "start": 3,
+      "end": 4,
+      "result": "rejected"
+    }
+  ],
+  "receipts": [],
+  "coverage": [{"account":"east","from":2,"through":2}],
+  "owners": [
+    {
+      "name": "primary",
+      "generation": 2,
+      "work": null,
+      "from": 4,
+      "through": 8
+    }
+  ],
+  "stops": [
+    {
+      "name": "primary",
+      "generation": 1,
+      "work": null,
+      "from": 4,
+      "through": 8
+    },
+    {
+      "name": "primary",
+      "generation": 2,
+      "work": "replace",
+      "from": 4,
+      "through": 8
+    },
+    {
+      "name": "primary",
+      "generation": 2,
+      "work": null,
+      "from": 5,
+      "through": 8
+    }
+  ]
+}
